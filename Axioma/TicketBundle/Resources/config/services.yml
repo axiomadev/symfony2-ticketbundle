@@ -1,0 +1,16 @@
+parameters:
+#    ticket.example.class: Axioma\TicketBundle\Example
+
+services:
+
+    axioma.ticket.admin.ticket:
+        class: Axioma\TicketBundle\Admin\TicketAdmin
+        arguments: [null, Axioma\TicketBundle\Entity\Ticket, TicketBundle:TicketAdmin]
+        tags:
+            - { name: sonata.admin, manager_type: orm, group: %sonata.user.admin.groupname%, label: 'Тикеты' }
+
+
+    axioma.listener.doctrine:
+        class: Axioma\TicketBundle\Listener\AxiomaDoctrineListener
+        tags:
+            - { name: doctrine.event_subscriber, connection: default }
