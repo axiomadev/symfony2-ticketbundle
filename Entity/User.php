@@ -8,12 +8,7 @@ use Doctrine\ORM\Mapping AS ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use FOS\UserBundle\Entity\User as AbstractedUser;
 
-/**
- * @ORM\Entity()
- * @ORM\Table(name="users")
- */
-
-class User extends AbstractedUser
+abstract class User extends AbstractedUser
 {
     /**
      * @ORM\Id
