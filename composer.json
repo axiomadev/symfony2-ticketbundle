@@ -10,32 +10,6 @@
             "email": "v.karnauhov@axioma.lv"
         }
     ],
-    "require": {
-        "php": ">=5.3.3",
-        "symfony/symfony": "2.3.*",
-        "doctrine/orm": ">=2.2.3,<2.4-dev",
-        "doctrine/doctrine-bundle": "1.2.*",
-        "twig/extensions": "1.0.*",
-        "symfony/monolog-bundle": "2.3.*",
-        "sensio/distribution-bundle": "2.3.*",
-        "sensio/framework-extra-bundle": "2.3.*",
-        "sensio/generator-bundle": "2.3.*",
-        "sonata-project/admin-bundle": "dev-master",
-        "sonata-project/doctrine-orm-admin-bundle": "dev-master",
-        "sonata-project/intl-bundle": "dev-master",
-        "sonata-project/cache-bundle": "dev-master",
-        "sonata-project/block-bundle": "@dev",
-        "sonata-project/jquery-bundle": "@dev",
-        "sonata-project/doctrine-extensions": "1.0.0",
-        "sonata-project/user-bundle": "dev-master",
-        "sonata-project/easy-extends-bundle": "dev-master",
-        "sonata-project/exporter": "1.3.*",
-        "friendsofsymfony/user-bundle": "1.3.*",
-        "stof/doctrine-extensions-bundle": "dev-master"
-    },
-    "require-dev": {
-        "symfony/framework-bundle": ">=2.3"
-    },
     "autoload": {
         "psr-0": { "Axioma\\TicketBundle": "" }
     },
