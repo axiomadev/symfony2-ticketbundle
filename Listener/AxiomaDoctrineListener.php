@@ -1,6 +1,6 @@
 <?php
 
-namespace Axioma\Listener;
+namespace Axioma\TicketBundle\Listener;
 
 use Doctrine\Common\EventSubscriber;
 use Doctrine\ORM\Event\LifecycleEventArgs;
