@@ -37,8 +37,6 @@ class TicketReply
      */
     private $reply;
 
-    // @todo: chagen namespace
-
     /**
      * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Entity\User", inversedBy="adminReplies")
      * @ORM\JoinColumn(name="admin_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
