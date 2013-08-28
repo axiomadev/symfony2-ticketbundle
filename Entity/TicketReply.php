@@ -2,6 +2,7 @@
 
 namespace Axioma\TicketBundle\Entity;
 
+use Axioma\TicketBundle\Model\TicketUserInterface;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -37,9 +38,13 @@ class TicketReply
      */
     private $reply;
 
+//    /**
+//     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Entity\User", inversedBy="adminReplies")
+//     * @ORM\JoinColumn(name="admin_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
+//     */
     /**
-     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Entity\User", inversedBy="adminReplies")
-     * @ORM\JoinColumn(name="admin_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
+     * @var TicketUserInterface
+     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Model\TicketUserInterface")
      */
     private $admin;
 
@@ -110,10 +115,10 @@ class TicketReply
     /**
      * Set admin
      *
-     * @param \Axioma\TicketBundle\Entity\User $admin
+     * @param \Axioma\TicketBundle\Model\TicketUserInterface $admin
      * @return TicketReply
      */
-    public function setAdmin(\Axioma\TicketBundle\Entity\User $admin)
+    public function setAdmin(TicketUserInterface $admin)
     {
         $this->admin = $admin;
 
@@ -123,7 +128,7 @@ class TicketReply
     /**
      * Get admin
      *
-     * @return \Axioma\TicketBundle\Entity\User|null
+     * @return \Axioma\TicketBundle\Model\TicketUserInterface
      */
     public function getAdmin()
     {

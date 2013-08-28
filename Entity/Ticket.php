@@ -2,6 +2,7 @@
 
 namespace Axioma\TicketBundle\Entity;
 
+use Axioma\TicketBundle\Model\TicketUserInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -34,10 +35,12 @@ class Ticket
     private $id;
 
     // @todo: change namespace
+//     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Model\TicketUserInterface", inversedBy="tickets")
+//     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
 
     /**
-     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Entity\User", inversedBy="tickets")
-     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
+     * @var TicketUserInterface
+     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Model\TicketUserInterface")
      */
     protected $user;
 
@@ -268,10 +271,10 @@ class Ticket
     /**
      * Set user
      *
-     * @param \Axioma\TicketBundle\Entity\User $user
+     * @param \Axioma\TicketBundle\Model\TicketUserInterface $user
      * @return Ticket
      */
-    public function setUser(\Axioma\TicketBundle\Entity\User $user)
+    public function setUser(TicketUserInterface $user)
     {
         $this->user = $user;
 
@@ -284,7 +287,7 @@ class Ticket
     /**
      * Get user
      *
-     * @return \Axioma\TicketBundle\Entity\User
+     * @return \Axioma\TicketBundle\Model\TicketUserInterface
      */
     public function getUser()
     {
