@@ -3,3 +3,17 @@ ticket_status_replied: Отвеченный
 ticket_status_waiting: В ожидании
 ticket_status_closed_by_admin: Закрыт администратором
 ticket_status_closed_by_user: Закрыт пользователем
+link_close: Закрыть
+close_text: 'Вы уверены, что хотите закрыть тикет?'
+Ticket: Тикет
+ID: ID
+User: Пользователь
+'User Name': Пользователь
+Status: Статус
+Subject: Тема
+Body: Вопрос
+Replies: Ответы
+Administrator: Администратор
+Date: Дата
+Reply: Ответ
+'Commented At': Последний комментарий

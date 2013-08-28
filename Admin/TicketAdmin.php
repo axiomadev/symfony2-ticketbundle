@@ -25,7 +25,7 @@ class TicketAdmin extends Admin
      */
     public function getIcon()
     {
-        return 'support.png';
+        return 'bundles/ticket/icons/support.png';
     }
 
 
@@ -55,24 +55,12 @@ class TicketAdmin extends Admin
     protected function configureDatagridFilters(DatagridMapper $mapper)
     {
         $mapper
-            ->add(
-                'userName',
-                null,
-                array(
-                    'label' => 'Пользователь'
-                )
-            )
-            ->add(
-                'subject',
-                null,
-                array(
-                    'label' => 'Тема'
-                )
-            )
+            ->add('userName')
+            ->add('subject')
             ->add(
                 'status',
                 'doctrine_orm_choice',
-                array('label' => 'Статус'),
+                array(),
                 'choice',
                 array(
                     'choices' => array(
@@ -96,7 +84,6 @@ class TicketAdmin extends Admin
                 'user',
                 null,
                 array(
-                    'label' => 'Пользователь',
                     'sortable' => true
                 )
             )
@@ -104,7 +91,6 @@ class TicketAdmin extends Admin
                 'userName',
                 null,
                 array(
-                    'label' => 'Имя пользователя',
                     'sortable' => true
                 )
             )
@@ -112,7 +98,6 @@ class TicketAdmin extends Admin
                 'subject',
                 null,
                 array(
-                    'label' => 'Тема',
                     'sortable' => true
                 )
             )
@@ -120,7 +105,6 @@ class TicketAdmin extends Admin
                 'commentedAt',
                 null,
                 array(
-                    'label' => 'Последний комментарий',
                     'sortable' => true
                 )
             )
@@ -128,7 +112,6 @@ class TicketAdmin extends Admin
                 'status',
                 null,
                 array(
-                    'label' => 'Статус',
                     'sortable' => true,
                     'template' => 'TicketBundle:Admin:status.html.twig'
                 )
@@ -137,7 +120,6 @@ class TicketAdmin extends Admin
                 '_action',
                 '_action',
                 array(
-                    'label' => 'Действия',
                     'actions' => array(
                         'view' => array(),
                     )
@@ -153,31 +135,19 @@ class TicketAdmin extends Admin
         $formMapper
             ->add(
                 'id',
-                'genemu_plain',
-                array(
-                    'label' => 'ID',
-                )
+                'genemu_plain'
             )
             ->add(
                 'userName',
-                'genemu_plain',
-                array(
-                    'label' => 'Пользователь',
-                )
+                'genemu_plain'
             )
             ->add(
                 'subject',
-                'genemu_plain',
-                array(
-                    'label' => 'Тема',
-                )
+                'genemu_plain'
             )
             ->add(
                 'body',
-                'genemu_plain',
-                array(
-                    'label' => 'Сообщение',
-                )
+                'genemu_plain'
             );
     }
 
