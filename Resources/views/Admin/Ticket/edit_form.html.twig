@@ -53,7 +53,8 @@
             </tbody>
         </table>
 
-        {% if object.status != 'closed_by_admin' and object.status != 'closed_by_user' %}
+        {% if object.status != constant('\\Axioma\\TicketBundle\\Entity\\Ticket::STATUS_CLOSED_BY_ADMIN')
+            and object.status != constant('\\Axioma\\TicketBundle\\Entity\\Ticket::STATUS_CLOSED_BY_USER') %}
 
         <form class="form-horizontal"
               action="{{ admin.generateUrl(url, {'id': admin.id(object), 'uniqid': admin.uniqid, 'subclass': app.request.get('subclass')}) }}" {{ form_enctype(form) }}
