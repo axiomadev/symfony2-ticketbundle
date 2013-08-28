@@ -7,7 +7,6 @@ Features
 -------------
 
     - Adds fully functional section to the SonataAdmin
-    - Adds an icon to the modified SonataAdmin dashboard
     - ...............
 
 Installation
@@ -57,3 +56,6 @@ Installation
     - Install new assets:
         php app/console assets:publish web --symlink
 
+Fixtures
+-------------
+    Example for testing purposes available here: http://lab.axioma.lv/symfony2/ticketbundle/wikis/fixtures
