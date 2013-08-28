@@ -46,7 +46,7 @@
 {% for reply in object.replies %}
             <tr>
                 <td style="width:20%;">{{ reply.admin }}</td>
-                <td style="width:20%;">{{ reply.createdAt|date(datetime_format) }}</td>
+                <td style="width:20%;">{{ reply.createdAt|date(ticket_datetime_format) }}</td>
                 <td style="width:60%;">{{ reply.reply }}</td>
             </tr>
 {% endfor %}

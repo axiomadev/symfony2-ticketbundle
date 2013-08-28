@@ -17,7 +17,7 @@ Installation
     3. Update config.yml
     4. Update User entity
     5. Update database schema
-
+    6. Install assets
 
 
     - Add line to the block "require":
@@ -41,10 +41,19 @@ Installation
                 resolve_target_entities:
                     Axioma\TicketBundle\Model\TicketUserInterface: Path\To\Your\Entity\User
 
+    - Add 2 lines in app/config/config.yml twig globals section (you can set required format):
+        twig:
+            globals:
+                ticket_date_format: "d.m.Y"
+                ticket_datetime_format: "H:i:s d.m.Y"
+
     - Add "use" and "implements" blocks to the User entity:
         "use Axioma\TicketBundle\Model\TicketUserInterface;"
         "class User extends AbstractedUser implements TicketUserInterface"
 
     - Update your database schema:
         php app/console doctrine:schema:update --force
+
+    - Install new assets:
+        php app/console assets:publish web --symlink
 
