@@ -140,7 +140,7 @@ class TicketAdminController extends BaseController
         // set the theme for the current Admin Form
         $this->get('twig')->getExtension('form')->renderer->setTheme($view, $this->admin->getFormTheme());
 
-        return $this->render('TicketBundle:Admin/Ticket:edit.html.twig', array(
+        return $this->render('TicketBundle:Admin:edit.html.twig', array(
                 'action' => 'edit',
                 'form'   => $view,
                 'object' => $object,

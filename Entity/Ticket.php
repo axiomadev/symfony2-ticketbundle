@@ -34,10 +34,6 @@ class Ticket
      */
     private $id;
 
-    // @todo: change namespace
-//     * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Model\TicketUserInterface", inversedBy="tickets")
-//     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
-
     /**
      * @var TicketUserInterface
      * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Model\TicketUserInterface")

@@ -2,6 +2,7 @@
 
 namespace Axioma\TicketBundle\Admin;
 
+use Axioma\TicketBundle\Entity\Ticket;
 use Sonata\AdminBundle\Admin\Admin;
 use Sonata\AdminBundle\Datagrid\DatagridMapper;
 use Sonata\AdminBundle\Datagrid\ListMapper;
@@ -70,9 +71,17 @@ class TicketAdmin extends Admin
             )
             ->add(
                 'status',
-                null,
+                'doctrine_orm_choice',
+                array('label' => 'Статус'),
+                'choice',
                 array(
-                    'label' => 'Статус'
+                    'choices' => array(
+                        Ticket::STATUS_NEW => $this->translator->trans('ticket_status_' . Ticket::STATUS_NEW),
+                        Ticket::STATUS_REPLIED => $this->translator->trans('ticket_status_' . Ticket::STATUS_REPLIED),
+                        Ticket::STATUS_WAITING => $this->translator->trans('ticket_status_' . Ticket::STATUS_WAITING),
+                        Ticket::STATUS_CLOSED_BY_ADMIN => $this->translator->trans('ticket_status_' . Ticket::STATUS_CLOSED_BY_ADMIN),
+                        Ticket::STATUS_CLOSED_BY_USER => $this->translator->trans('ticket_status_' . Ticket::STATUS_CLOSED_BY_USER),
+                    )
                 )
             );
     }
@@ -120,7 +129,8 @@ class TicketAdmin extends Admin
                 null,
                 array(
                     'label' => 'Статус',
-                    'sortable' => true
+                    'sortable' => true,
+                    'template' => 'TicketBundle:Admin/Ticket:status.html.twig'
                 )
             )
             ->add(

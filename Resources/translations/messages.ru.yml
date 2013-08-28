@@ -1,0 +1,5 @@
+ticket_status_new: Новый
+ticket_status_replied: Отвеченный
+ticket_status_waiting: В ожидании
+ticket_status_closed_by_admin: Закрыт администратором
+ticket_status_closed_by_user: Закрыт пользователем
