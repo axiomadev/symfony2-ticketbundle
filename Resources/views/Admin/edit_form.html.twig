@@ -20,7 +20,7 @@
             </tr>
             <tr>
                 <td>{{ 'Status'|trans }}</td>
-                <td>{{ object.status }}</td>
+                <td>{{ ('ticket_status_' ~ object.status)|trans }}</td>
             </tr>
             <tr>
                 <td>{{ 'Subject'|trans }}</td>

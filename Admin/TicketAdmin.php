@@ -130,7 +130,7 @@ class TicketAdmin extends Admin
                 array(
                     'label' => 'Статус',
                     'sortable' => true,
-                    'template' => 'TicketBundle:Admin/Ticket:status.html.twig'
+                    'template' => 'TicketBundle:Admin:status.html.twig'
                 )
             )
             ->add(
@@ -139,8 +139,7 @@ class TicketAdmin extends Admin
                 array(
                     'label' => 'Действия',
                     'actions' => array(
-                        'edit' => array(),
-                        'delete' => array()
+                        'view' => array(),
                     )
                 )
             );
@@ -187,6 +186,22 @@ class TicketAdmin extends Admin
      */
     public function configureRoutes(RouteCollection $route)
     {
+        $route->remove('show');
+        $route->add(
+            'show',
+            '{id}/show',
+            array('_controller' => 'TicketBundle:TicketAdmin:edit'),
+            array('id' => '\d+')
+        );
+
+        $route->remove('edit');
+        $route->add(
+            'edit',
+            '{id}/show',
+            array('_controller' => 'TicketBundle:TicketAdmin:edit'),
+            array('id' => '\d+')
+        );
+
         $route->remove('delete');
         $route->add(
             'close',
