@@ -15,8 +15,8 @@ Installation
     1. Download TicketBundle using composer
     2. Enable the Bundle
     3. Update config.yml
-    4. Update User entity
-    5. Install assets
+    4. Install assets
+    5. Update User entity
     6. Create 2 entities (Ticket, TicketReply)
     7. Update database schema
 
@@ -50,12 +50,12 @@ Installation
                 ticket_date_format: "d.m.Y"
                 ticket_datetime_format: "H:i:s d.m.Y"
 
+    - Install new assets:
+        php app/console assets:publish web --symlink
+
     - Add "use" and "implements" blocks to the User entity:
         "use Axioma\TicketBundle\Model\TicketUserInterface;"
         "class User extends AbstractedUser implements TicketUserInterface"
-
-    - Install new assets:
-        php app/console assets:publish web --symlink
 
     - Create entity Ticket:
         use Doctrine\ORM\Mapping as ORM;
@@ -65,7 +65,6 @@ Installation
          * Ticket
          *
          * @ORM\Table(name="tickets")
-         * @ORM\HasLifecycleCallbacks
          * @ORM\Entity()
          */
 
@@ -81,7 +80,6 @@ Installation
          * Ticket
          *
          * @ORM\Table(name="tickets_replies")
-         * @ORM\HasLifecycleCallbacks
          * @ORM\Entity()
          */
 
