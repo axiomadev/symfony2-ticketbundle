@@ -7,11 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * TicketReply
- *
- * @ORM\Table(name="ticket_replies")
- * @ORM\HasLifecycleCallbacks
- * @ORM\Entity(repositoryClass="Axioma\TicketBundle\Entity\Repository\TicketReplyRepository")
+ * @ORM\MappedSuperclass
  */
 class TicketReply
 {

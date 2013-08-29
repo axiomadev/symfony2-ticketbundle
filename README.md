@@ -1,7 +1,8 @@
 Axioma Ticket Bundle
 ======================
 
-The Bundle adds simple ticket system to your application.
+The Bundle adds simple ticket system to your application fully prepared for extending.
+You need to create 2 entities, which extends bundle's entities.
 
 Features
 -------------
@@ -15,12 +16,13 @@ Installation
     2. Enable the Bundle
     3. Update config.yml
     4. Update User entity
-    5. Update database schema
-    6. Install assets
+    5. Install assets
+    6. Create 2 entities (Ticket, TicketReply)
+    7. Update database schema
 
 
     - Add line to the block "require":
-        "axioma/ticket-bundle": "dev-master"
+        "axioma/ticket-bundle": "dev-extending"
 
     - Add block "repositories" if not exists or add line to existing:
         "repositories":{
@@ -32,13 +34,15 @@ Installation
     - Enable bundle in AppKernel.php:
         "new Axioma\TicketBundle\TicketBundle(),"
 
-    - Add 2 lines in app/config/config.yml doctrine section:
+    - Add 4 lines in app/config/config.yml doctrine section:
         doctrine:
             .................
             orm:
             .................
                 resolve_target_entities:
                     Axioma\TicketBundle\Model\TicketUserInterface: Path\To\Your\Entity\User
+                    Axioma\TicketBundle\Entity\TicketReply: Path\To\Your\Entity\TicketReply
+                    Axioma\TicketBundle\Entity\Ticket: Path\To\Your\Entity\Ticket
 
     - Add 2 lines in app/config/config.yml twig globals section (you can set required format):
         twig:
@@ -50,11 +54,44 @@ Installation
         "use Axioma\TicketBundle\Model\TicketUserInterface;"
         "class User extends AbstractedUser implements TicketUserInterface"
 
+    - Install new assets:
+        php app/console assets:publish web --symlink
+
+    - Create entity Ticket:
+        use Doctrine\ORM\Mapping as ORM;
+        use Axioma\TicketBundle\Entity\Ticket as BaseTicket;
+
+        /**
+         * Ticket
+         *
+         * @ORM\Table(name="tickets")
+         * @ORM\HasLifecycleCallbacks
+         * @ORM\Entity()
+         */
+
+        class Ticket extends BaseTicket
+        {
+        }
+
+    - Create entity TicketReply:
+        use Doctrine\ORM\Mapping as ORM;
+        use Axioma\TicketBundle\Entity\TicketReply as BaseTicketReply;
+
+        /**
+         * Ticket
+         *
+         * @ORM\Table(name="tickets_replies")
+         * @ORM\HasLifecycleCallbacks
+         * @ORM\Entity()
+         */
+
+        class TicketReply extends BaseTicketReply
+        {
+        }
+
     - Update your database schema:
         php app/console doctrine:schema:update --force
 
-    - Install new assets:
-        php app/console assets:publish web --symlink
 
 Fixtures
 -------------
