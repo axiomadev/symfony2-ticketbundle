@@ -19,6 +19,7 @@ Installation
     5. Update User entity
     6. Create 2 entities (Ticket, TicketReply)
     7. Update database schema
+    8. Add service for sonata dashboard
 
 
     - Add line to the block "require":
@@ -89,6 +90,14 @@ Installation
 
     - Update your database schema:
         php app/console doctrine:schema:update --force
+
+    - Update services.yml in your Admin bundle - add service for tickets section
+        axioma.ticket.admin.ticket:
+            class: Axioma\TicketBundle\Admin\TicketAdmin
+            arguments: [null, Axioma\TicketBundle\Entity\Ticket, TicketBundle:TicketAdmin]
+            tags:
+                - { name: sonata.admin, manager_type: orm, group: %sonata.user.admin.groupname%, label: 'Тикеты' }
+
 
 
 Fixtures
