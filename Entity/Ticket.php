@@ -66,6 +66,14 @@ class Ticket
     /**
      * @var string
      *
+     * @Assert\NotBlank
+     * @ORM\Column(name="department", type="string", length=255)
+     */
+    private $department;
+
+    /**
+     * @var string
+     *
      * @ORM\Column(name="status", type="string", length=16)
      */
     private $status = self::STATUS_NEW;
