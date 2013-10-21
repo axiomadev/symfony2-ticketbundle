@@ -121,7 +121,7 @@ class TicketAdmin extends Admin
                 '_action',
                 array(
                     'actions' => array(
-                        'view' => array(),
+                        'show' => array(),
                     )
                 )
             );
