@@ -146,6 +146,10 @@ class TicketAdmin extends Admin
                 'genemu_plain'
             )
             ->add(
+                'attachment',
+                'genemu_plain'
+            )
+            ->add(
                 'body',
                 'genemu_plain'
             );
@@ -177,6 +181,13 @@ class TicketAdmin extends Admin
             'close',
             '{id}/close',
             array('_controller' => 'TicketBundle:TicketAdmin:close'),
+            array('id' => '\d+')
+        );
+
+        $route->add(
+            'download',
+            '{id}/download',
+            array('_controller' => 'TicketBundle:TicketAdmin:download'),
             array('id' => '\d+')
         );
 

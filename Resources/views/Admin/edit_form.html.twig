@@ -26,6 +26,12 @@
                 <td>{{ 'Subject'|trans }}</td>
                 <td>{{ object.subject }}</td>
             </tr>
+{% if object.attachment is not empty %}
+                <tr>
+                    <td>{{ 'Attachment'|trans }}</td>
+                    <td><a href="{{ object.attachment }}">{{ 'Download attachment'|trans }}</a></td>
+                </tr>
+{% endif %}
             <tr>
                 <td>{{ 'Body'|trans }}</td>
                 <td>{{ object.body }}</td>

@@ -20,6 +20,41 @@ class TicketAdminController extends BaseController
 {
     /**
      * @param $id
+     * @return Response
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+     */
+    public function downloadAction($id)
+    {
+        /** @var Ticket $object */
+        $object = $this->admin->getObject($id);
+
+        if (!$object) {
+            throw new NotFoundHttpException(sprintf('unable to find the object with id : %s', $id));
+        }
+
+        if (!$object->getAttachment()) {
+            throw new NotFoundHttpException(sprintf('Object with id %s has no attachment', $id));
+        }
+
+        $content = file_get_contents($object->getFileUploadPath());
+
+        $response = new Response();
+
+        $type = 'application/octet-stream';
+        if (function_exists('finfo_open') && function_exists('finfo_file')) {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $type = finfo_file($finfo, $object->getFileUploadPath());
+        }
+
+        $response->headers->set('Content-Type', $type);
+        $response->headers->set('Content-Disposition', 'attachment;filename="'.basename($object->getAttachment()));
+
+        $response->setContent($content);
+        return $response;
+    }
+
+    /**
+     * @param $id
      * @return RedirectResponse|Response
      * @throws \Symfony\Component\Security\Core\Exception\AccessDeniedException
      * @throws \Symfony\Component\Routing\Exception\InvalidParameterException

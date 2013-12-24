@@ -11,6 +11,7 @@ User: Пользователь
 'User Name': Пользователь
 Status: Статус
 Subject: Тема
+Attachment: Файл
 Body: Вопрос
 Replies: Ответы
 Administrator: Администратор
@@ -19,3 +20,4 @@ Reply: Ответ
 'Commented At': Последний комментарий
 Action: Действия
 'Ticket List': Тикеты
+'Download attachment': 'Скачать файл'

@@ -5,13 +5,14 @@ namespace Axioma\TicketBundle\Entity;
 use Axioma\TicketBundle\Model\TicketUserInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
+use Axioma\TicketBundle\Entity\AttachModel;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @ORM\MappedSuperclass
  * @ORM\HasLifecycleCallbacks
  */
-class Ticket
+class Ticket extends AttachModel
 {
     /**
      * List of available statuses
@@ -66,6 +67,15 @@ class Ticket
      * @ORM\Column(name="status", type="string", length=16)
      */
     private $status = self::STATUS_NEW;
+
+    /**
+     * @var string|UploadedFile
+     * @ORM\Column(name="attachment", type="string", length=255, nullable=true)
+     * @Assert\File(
+     *      mimeTypes={"text/plain", "text/html", "application/msword", "application/zip", "application/vnd.ms-excel", "application/pdf", "image/jpeg", "image/png", "image/gif", "image/bmp", "image/x-bmp", "image/x-bitmap", "image/x-xbitmap", "image/x-win-bitmap", "image/x-windows-bmp", "image/ms-bmp", "image/x-ms-bmp", "application/bmp", "application/x-bmp", "application/x-win-bitmap"}
+     * )
+     */
+    private $attachment;
 
     /**
      * @var \DateTime
@@ -308,6 +318,66 @@ class Ticket
         return $this;
     }
 
+    /**
+     * Set attachment
+     *
+     * @param UploadedFile $attachment
+     * @return Ticket
+     */
+    public function setAttachment($attachment)
+    {
+        if ($attachment) {
+            $this->attachment = $attachment;
+        }
+
+        return $this;
+    }
+
+    /**
+     * Get attachment
+     *
+     * @return string|UploadedFile
+     */
+    public function getAttachment()
+    {
+        return $this->attachment;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getUploadPath()
+    {
+        return '/tickets';
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public function getFileUploadPath()
+    {
+        return $this->getRootWebPath() . $this->getAttachment();
+    }
+
+    /**
+     * @ORM\PreUpdate
+     * @ORM\PrePersist
+     */
+    public function uploadMyFile()
+    {
+        $movedPath = $this->uploadFile($this->attachment);
+        if ($movedPath !== false) {
+            $this->attachment = $movedPath;
+        }
+    }
+
+    /**
+     * @ORM\PreRemove
+     */
+    public function deleteMyFile()
+    {
+        $this->removeFile($this->attachment);
+    }
 
     /**
      * @return string
