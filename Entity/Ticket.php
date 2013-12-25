@@ -71,9 +71,6 @@ class Ticket extends AttachModel
     /**
      * @var string|UploadedFile
      * @ORM\Column(name="attachment", type="string", length=255, nullable=true)
-     * @Assert\File(
-     *      mimeTypes={"text/plain", "text/html", "application/msword", "application/zip", "application/vnd.ms-excel", "application/pdf", "image/jpeg", "image/png", "image/gif", "image/bmp", "image/x-bmp", "image/x-bitmap", "image/x-xbitmap", "image/x-win-bitmap", "image/x-windows-bmp", "image/ms-bmp", "image/x-ms-bmp", "application/bmp", "application/x-bmp", "application/x-win-bitmap"}
-     * )
      */
     private $attachment;
 
