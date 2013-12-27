@@ -35,6 +35,7 @@ class Ticket extends AttachModel
     /**
      * @var TicketUserInterface
      * @ORM\ManyToOne(targetEntity="Axioma\TicketBundle\Model\TicketUserInterface")
+     * @ORM\JoinColumn(name="user_id", referencedColumnName="id", nullable=true, onDelete="SET NULL")
      */
     protected $user;
 
